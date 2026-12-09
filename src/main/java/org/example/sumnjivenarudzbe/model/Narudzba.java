@@ -7,8 +7,7 @@ public class Narudzba {
     private String nacinPlacanja;
     private PonasanjeKupca ponasanjeKupca;
 
-    public Narudzba() {
-    }
+    public Narudzba() {}
 
     public Narudzba(String narudzbaId, String kupacId, double cijena, String nacinPlacanja, PonasanjeKupca ponasanjeKupca) {
         this.narudzbaId = narudzbaId;
