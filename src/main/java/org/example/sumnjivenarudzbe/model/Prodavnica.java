@@ -1,7 +1,14 @@
 package org.example.sumnjivenarudzbe.model;
 
+import jakarta.persistence.*;
+
+@Entity
 public class Prodavnica {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String naziv;
     private String email;
     private String lozinka;
