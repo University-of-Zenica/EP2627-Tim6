@@ -1,6 +1,5 @@
 package org.example.sumnjivenarudzbe.service;
 
-import org.example.sumnjivenarudzbe.dto.Login;
 import org.example.sumnjivenarudzbe.dto.Registracija;
 import org.example.sumnjivenarudzbe.model.Prodavnica;
 import org.example.sumnjivenarudzbe.repository.ProdavnicaRepository;
@@ -48,13 +47,6 @@ public class ProdavnicaService {
         return Base64.getUrlEncoder().withoutPadding().encodeToString(bajtovi);
     }
 
-    public boolean provjeriLogin(Login login){
-        Optional<Prodavnica> prodavnica = repo.findByEmail(login.getEmail());
 
-        if(prodavnica.isEmpty()){
-            return false;
-        }
 
-        return passwordEncoder.matches(login.getLozinka(), prodavnica.get().getLozinka());
-    }
 }
