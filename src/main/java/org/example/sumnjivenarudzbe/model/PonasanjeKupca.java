@@ -1,5 +1,8 @@
 package org.example.sumnjivenarudzbe.model;
 
+import jakarta.persistence.*;
+
+@Embeddable
 public class PonasanjeKupca {
     private int brojNarudzbi;
     private int brojNeuspjesnihPlacanja;
