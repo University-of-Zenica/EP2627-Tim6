@@ -10,7 +10,6 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.security.SecureRandom;
 import java.util.Base64;
-import java.util.Optional;
 
 @Service
 public class ProdavnicaService {
@@ -47,6 +46,16 @@ public class ProdavnicaService {
         return Base64.getUrlEncoder().withoutPadding().encodeToString(bajtovi);
     }
 
-
+    public Prodavnica pronadjiPoApiKljucu(String apiKljuc) {
+        return repo.findAll()
+                .stream()
+                .filter(prodavnica ->
+                        passwordEncoder.matches(apiKljuc, prodavnica.getApiKljuc()))
+                .findFirst()
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.UNAUTHORIZED,
+                        "Neispravan API ključ."
+                ));
+    }
 
 }

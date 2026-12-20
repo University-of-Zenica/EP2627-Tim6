@@ -16,10 +16,12 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(csrf -> csrf
-                        .ignoringRequestMatchers("/api/prodavnice/registracija"))
+                        .ignoringRequestMatchers("/api/prodavnice/registracija",
+                                "/api/narudzbe/analiza"))
                 .authorizeHttpRequests(auth -> auth
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers("/api/prodavnice/registracija").permitAll()
+                        .requestMatchers("/api/narudzbe/analiza").permitAll()
                         .requestMatchers("/api/admin/").hasRole("ADMIN")
                         .requestMatchers("/api/prodavnice/").hasRole("PRODAVNICA")
                         .anyRequest().authenticated()
