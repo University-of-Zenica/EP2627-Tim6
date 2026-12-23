@@ -5,12 +5,16 @@ public class RezultatAnalizeDTO {
     private boolean sumnjiva;
     private String nivoRizika;
     private String razlog;
+    private String correlationId;
 
-    public RezultatAnalizeDTO(String narudzbaId, boolean sumnjiva, String nivoRizika, String razlog) {
+    public RezultatAnalizeDTO() {}
+
+    public RezultatAnalizeDTO(String narudzbaId, boolean sumnjiva, String nivoRizika, String razlog, String correlationId) {
         this.narudzbaId = narudzbaId;
         this.sumnjiva = sumnjiva;
         this.nivoRizika = nivoRizika;
         this.razlog = razlog;
+        this.correlationId = correlationId;
     }
 
     public String getNarudzbaId() {
@@ -43,5 +47,13 @@ public class RezultatAnalizeDTO {
 
     public void setRazlog(String razlog) {
         this.razlog = razlog;
+    }
+
+    public String getCorrelationId() {
+        return correlationId;
+    }
+
+    public void setCorrelationId(String correlationId) {
+        this.correlationId = correlationId;
     }
 }
