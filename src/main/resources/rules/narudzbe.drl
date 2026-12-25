@@ -1,0 +1,94 @@
+package rules;
+
+import org.example.sumnjivenarudzbe.model.Narudzba;
+import org.example.sumnjivenarudzbe.model.PonasanjeKupca;
+import org.example.sumnjivenarudzbe.model.RezultatAnalize;
+
+rule "Neuspjesna placanja"
+    salience 50
+    when
+        $narudzba : Narudzba()
+        PonasanjeKupca(brojNeuspjesnihPlacanja >= 3) from $narudzba.ponasanjeKupca
+        $rezultat : RezultatAnalize(narudzba == $narudzba)
+    then
+        $rezultat.setSumnjiva(true);
+        $rezultat.setNivoRizika("VISOK");
+
+        String razlog = $rezultat.getRazlog();
+        $rezultat.setRazlog(razlog.isEmpty()
+            ? "Kupac ima 3 ili više neuspješnih plaćanja."
+            : razlog + "\nKupac ima 3 ili više neuspješnih plaćanja.");
+end
+
+rule "Razlicite kartice"
+    salience 40
+    when
+        $narudzba : Narudzba()
+        PonasanjeKupca(brojRazlicitihKartica >= 3) from $narudzba.ponasanjeKupca
+        $rezultat : RezultatAnalize(narudzba == $narudzba)
+    then
+        $rezultat.setSumnjiva(true);
+        $rezultat.setNivoRizika("VISOK");
+
+        String razlog = $rezultat.getRazlog();
+        $rezultat.setRazlog(razlog.isEmpty()
+            ? "Kupac je koristio 3 ili više različitih kartica."
+            : razlog + "\nKupac je koristio 3 ili više različitih kartica.");
+end
+
+rule "Nepreuzete narudzbe"
+    salience 30
+    when
+        $narudzba : Narudzba()
+        PonasanjeKupca(brojNepreuzetihNarudzbi >= 2) from $narudzba.ponasanjeKupca
+        $rezultat : RezultatAnalize(narudzba == $narudzba)
+    then
+        $rezultat.setSumnjiva(true);
+
+        if (!$rezultat.getNivoRizika().equals("VISOK")) {
+            $rezultat.setNivoRizika("SREDNJI");
+        }
+
+        String razlog = $rezultat.getRazlog();
+        $rezultat.setRazlog(razlog.isEmpty()
+            ? "Kupac ima 2 ili više nepreuzetih narudžbi."
+            : razlog + "\nKupac ima 2 ili više nepreuzetih narudžbi.");
+end
+
+rule "Visoka vrijednost narudzbe"
+    salience 20
+    when
+        $narudzba : Narudzba(cijena > 1000)
+        $rezultat : RezultatAnalize(narudzba == $narudzba)
+    then
+        $rezultat.setSumnjiva(true);
+
+        if (!$rezultat.getNivoRizika().equals("VISOK")) {
+            $rezultat.setNivoRizika("SREDNJI");
+        }
+
+        String razlog = $rezultat.getRazlog();
+        $rezultat.setRazlog(razlog.isEmpty()
+            ? "Vrijednost narudžbe prelazi 1000 KM."
+            : razlog + "\nVrijednost narudžbe prelazi 1000 KM.");
+end
+
+rule "Kombinacija pokazatelja"
+    salience 10
+    when
+        $narudzba : Narudzba()
+        PonasanjeKupca(
+            (brojNeuspjesnihPlacanja > 0 && brojRazlicitihKartica > 1) ||
+            (brojNeuspjesnihPlacanja > 0 && brojNepreuzetihNarudzbi > 0) ||
+            (brojRazlicitihKartica > 1 && brojNepreuzetihNarudzbi > 0)
+        ) from $narudzba.ponasanjeKupca
+        $rezultat : RezultatAnalize(narudzba == $narudzba)
+    then
+        $rezultat.setSumnjiva(true);
+        $rezultat.setNivoRizika("VISOK");
+
+        String razlog = $rezultat.getRazlog();
+        $rezultat.setRazlog(razlog.isEmpty()
+            ? "Kombinacija više sumnjivih pokazatelja."
+            : razlog + "\nKombinacija više sumnjivih pokazatelja.");
+end
