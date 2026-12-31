@@ -1,0 +1,151 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f4fa;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-container {
+    width: 850px;
+    min-height: 480px;
+    background: white;
+    display: flex;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
+}
+
+.login-form {
+    flex: 1;
+    padding: 60px 50px;
+}
+
+.login-form h1 {
+    color: #25234a;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 35px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    color: #333;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #6254c7;
+}
+
+.login-form button {
+    width: 100%;
+    padding: 14px;
+    background: #6254c7;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.login-form button:hover {
+    background: #5143b3;
+}
+
+.register-section {
+    flex: 1;
+    background: #6254c7;
+    color: white;
+    padding: 60px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.register-section h2 {
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.register-section p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.register-button {
+    display: inline-block;
+    padding: 13px 30px;
+    border: 2px solid white;
+    border-radius: 7px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.register-button:hover {
+    background: white;
+    color: #6254c7;
+}
+
+.error-message {
+    background: #ffe5e5;
+    color: #c62828;
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.success-message {
+    background: #e5f6e9;
+    color: #26743a;
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+    .login-container {
+        width: 90%;
+        flex-direction: column;
+    }
+
+    .login-form,
+    .register-section {
+        padding: 40px 30px;
+    }
+}

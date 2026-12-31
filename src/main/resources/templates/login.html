@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="bs" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prijava | Sumnjive narudžbe</title>
+
+    <link rel="stylesheet" th:href="@{/login.css}">
+</head>
+<body>
+
+<div class="login-container">
+
+    <div class="login-form">
+        <h1>Dobro došli!</h1>
+        <p class="subtitle">Prijavite se na svoj račun</p>
+
+        <div th:if="${param.error}" class="error-message">
+            Pogrešan e-mail ili lozinka.
+        </div>
+
+        <div th:if="${param.logout}" class="success-message">
+            Uspješno ste se odjavili.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+
+            <div class="form-group">
+                <label for="username">E-mail adresa</label>
+                <input type="email" id="username" name="username"
+                       placeholder="Unesite e-mail adresu" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Lozinka</label>
+                <input type="password" id="password" name="password"
+                       placeholder="Unesite lozinku" required>
+            </div>
+
+            <button type="submit">Prijavi se</button>
+
+        </form>
+    </div>
+
+    <div class="register-section">
+        <h2>Nemate račun?</h2>
+        <p>Registrujte svoju prodavnicu i počnite koristiti naš sistem za otkrivanje sumnjivih narudžbi.</p>
+
+        <a href="/registracija" class="register-button">Registruj se</a>
+    </div>
+
+</div>
+
+</body>
+</html>
