@@ -20,14 +20,15 @@ public class SecurityConfig {
                                 "/api/narudzbe/analiza"))
                 .authorizeHttpRequests(auth -> auth
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                        .requestMatchers("/login", "/login.css").permitAll()
                         .requestMatchers("/api/prodavnice/registracija").permitAll()
                         .requestMatchers("/api/narudzbe/analiza").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/prodavnice/**").hasRole("PRODAVNICA")
                         .anyRequest().authenticated()
                 )
-                .formLogin(Customizer.withDefaults())
-                .logout(Customizer.withDefaults());
+                .formLogin(form -> form.loginPage("/login").permitAll())
+                .logout(logout -> logout.logoutSuccessUrl("/login?logout"));
 
         return http.build();
     }
